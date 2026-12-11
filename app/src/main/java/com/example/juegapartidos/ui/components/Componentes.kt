@@ -1,4 +1,4 @@
-package com.example.torneofutbolapp.ui.components
+package com.example.juegapartidos.ui.components
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
