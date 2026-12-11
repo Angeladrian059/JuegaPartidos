@@ -1,65 +1,45 @@
 package com.example.JuegaPartidos.data.model
 
-
-import com.google.gson.annotations.SerializedName
+data class Torneo(
+    val idTorneo: Int = 0,
+    val nombre: String = "",
+    val sede: String? = null,
+    val premio: String? = null,
+    val userId: Int = 0,
+    val esMio: Boolean = false,
+    val user: Usuario? = null,
+    val equipos: List<Equipo> = emptyList(),
+    val partidos: List<Partido> = emptyList(),
+)
 
 data class Equipo(
-    @SerializedName("id_equipo") val idEquipo: Int = 0,
+    val idEquipo: Int = 0,
+    val idTorneo: Int? = null,
     val nombre: String = "",
     val ciudad: String? = null,
     val entrenador: String? = null,
-    @SerializedName("fecha_fundacion") val fechaFundacion: String? = null
-)
-
-data class Jugador(
-    @SerializedName("id_jugador") val idJugador: Int = 0,
-    val nombre: String = "",
-    val apellido: String = "",
-    @SerializedName("fecha_nacimiento") val fechaNacimiento: String? = null,
-    val posicion: String? = null,
-    @SerializedName("numero_camiseta") val numeroCamiseta: Int? = null,
-    val goles: Int = 0,
-    @SerializedName("id_equipo") val idEquipo: Int = 0,
-    val equipo: Equipo? = null          // llega en GET, se ignora al guardar
+    val fechaFundacion: String? = null,
+    val torneo: Torneo? = null,
 )
 
 data class Partido(
-    @SerializedName("id_partido") val idPartido: Int = 0,
+    val idPartido: Int = 0,
     val fecha: String = "",
     val estadio: String? = null,
     val jornada: Int? = null,
-    @SerializedName("id_local") val idLocal: Int = 0,
-    @SerializedName("id_visitante") val idVisitante: Int = 0,
-    @SerializedName("goles_local") val golesLocal: Int = 0,
-    @SerializedName("goles_visitante") val golesVisitante: Int = 0,
-    @SerializedName("equipo_local") val equipoLocal: Equipo? = null,
-    @SerializedName("equipo_visitante") val equipoVisitante: Equipo? = null
+    val idLocal: Int = 0,
+    val idVisitante: Int = 0,
+    val golesLocal: Int = 0,
+    val golesVisitante: Int = 0,
+    val equipoLocal: Equipo? = null,
+    val equipoVisitante: Equipo? = null,
 )
 
+data class Usuario(val id: Int = 0, val name: String = "", val email: String = "", val createdAt: String? = null)
+data class AuthResponse(val usuario: Usuario, val token: String)
 data class Mensaje(val mensaje: String? = null)
-
-// ---------- Login y registro ----------
-
-data class Usuario(
-    val id: Int = 0,
-    val name: String = "",
-    val email: String = ""
-)
-
-data class LoginRequest(
-    val email: String,
-    val password: String
-)
-
-data class RegisterRequest(
-    val name: String,
-    val email: String,
-    val password: String,
-    @SerializedName("password_confirmation") val passwordConfirmation: String
-)
-
-// Lo que responde Laravel en /login y /register
-data class AuthResponse(
-    val usuario: Usuario,
-    val token: String
+data class ApiErrorResponse(
+    val message: String? = null,
+    val mensaje: String? = null,
+    val errors: Map<String, List<String>>? = null,
 )

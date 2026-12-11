@@ -2,66 +2,39 @@ package com.example.JuegaPartidos.data.remote
 
 import com.example.JuegaPartidos.data.model.AuthResponse
 import com.example.JuegaPartidos.data.model.Equipo
-import com.example.JuegaPartidos.data.model.Jugador
-import com.example.JuegaPartidos.data.model.LoginRequest
 import com.example.JuegaPartidos.data.model.Mensaje
 import com.example.JuegaPartidos.data.model.Partido
-import com.example.JuegaPartidos.data.model.RegisterRequest
+import com.example.JuegaPartidos.data.model.Torneo
+import com.example.JuegaPartidos.data.model.Usuario
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
+import retrofit2.http.PATCH
 import retrofit2.http.POST
-import retrofit2.http.PUT
 import retrofit2.http.Path
 
 interface TorneoApi {
 
-    // ---------- Sesión (login y register no necesitan token) ----------
-    @POST("register")
-    suspend fun register(@Body datos: RegisterRequest): AuthResponse
+    @POST("register") suspend fun register(@Body body: RegisterRequest): AuthResponse
+    @POST("login") suspend fun login(@Body body: LoginRequest): AuthResponse
+    @POST("logout") suspend fun logout(): Mensaje
+    @GET("me") suspend fun me(): Usuario
 
-    @POST("login")
-    suspend fun login(@Body datos: LoginRequest): AuthResponse
+    @GET("torneos") suspend fun getTorneos(): List<Torneo>
+    @GET("torneos/{id}") suspend fun getTorneo(@Path("id") id: Int): Torneo
+    @POST("torneos") suspend fun crearTorneo(@Body body: TorneoRequest): Torneo
+    @PATCH("torneos/{id}") suspend fun actualizarTorneo(@Path("id") id: Int, @Body body: TorneoRequest): Torneo
+    @DELETE("torneos/{id}") suspend fun eliminarTorneo(@Path("id") id: Int): Mensaje
 
-    @POST("logout")
-    suspend fun logout(): Mensaje
+    @GET("equipos") suspend fun getEquipos(): List<Equipo>
+    @GET("equipos/{id}") suspend fun getEquipo(@Path("id") id: Int): Equipo
+    @POST("equipos") suspend fun crearEquipo(@Body body: EquipoRequest): Equipo
+    @PATCH("equipos/{id}") suspend fun actualizarEquipo(@Path("id") id: Int, @Body body: EquipoRequest): Equipo
+    @DELETE("equipos/{id}") suspend fun eliminarEquipo(@Path("id") id: Int): Mensaje
 
-    // ---------- Equipos ----------
-    @GET("equipos")
-    suspend fun getEquipos(): List<Equipo>
-
-    @POST("equipos")
-    suspend fun crearEquipo(@Body equipo: Equipo): Equipo
-
-    @PUT("equipos/{id}")
-    suspend fun actualizarEquipo(@Path("id") id: Int, @Body equipo: Equipo): Equipo
-
-    @DELETE("equipos/{id}")
-    suspend fun eliminarEquipo(@Path("id") id: Int): Mensaje
-
-    // ---------- Jugadores ----------
-    @GET("jugadores")
-    suspend fun getJugadores(): List<Jugador>
-
-    @POST("jugadores")
-    suspend fun crearJugador(@Body jugador: Jugador): Jugador
-
-    @PUT("jugadores/{id}")
-    suspend fun actualizarJugador(@Path("id") id: Int, @Body jugador: Jugador): Jugador
-
-    @DELETE("jugadores/{id}")
-    suspend fun eliminarJugador(@Path("id") id: Int): Mensaje
-
-    // ---------- Partidos ----------
-    @GET("partidos")
-    suspend fun getPartidos(): List<Partido>
-
-    @POST("partidos")
-    suspend fun crearPartido(@Body partido: Partido): Partido
-
-    @PUT("partidos/{id}")
-    suspend fun actualizarPartido(@Path("id") id: Int, @Body partido: Partido): Partido
-
-    @DELETE("partidos/{id}")
-    suspend fun eliminarPartido(@Path("id") id: Int): Mensaje
+    @GET("partidos") suspend fun getPartidos(): List<Partido>
+    @GET("partidos/{id}") suspend fun getPartido(@Path("id") id: Int): Partido
+    @POST("partidos") suspend fun crearPartido(@Body body: PartidoRequest): Partido
+    @PATCH("partidos/{id}") suspend fun actualizarPartido(@Path("id") id: Int, @Body body: PartidoRequest): Partido
+    @DELETE("partidos/{id}") suspend fun eliminarPartido(@Path("id") id: Int): Mensaje
 }
