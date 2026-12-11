@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.torneofutbolapp"
+    namespace = "com.example.JuegaPartidos"
     compileSdk {
         version = release(37)
     }
