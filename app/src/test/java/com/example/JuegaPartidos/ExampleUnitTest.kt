@@ -1,4 +1,4 @@
-package com.example.juegapartidos
+package com.example.JuegaPartidos
 
 import org.junit.Test
 
